@@ -10,11 +10,11 @@ h3 {
 p.Budget {
   color: #f0efe8;
 }
-p.Budget-botom {
+p {
   color: #f0efe8;
   opacity: 0.7;
 }
-section.bloc-apercu {
+section.contenu-principal {
   margin-left: 370px;
 }
 
