@@ -66,3 +66,47 @@ a.boutons-actif {
   text-decoration: none;
   color: #0f0f13;
 }
+/* Début du bloc CSS pour le form de la page ajouter */
+
+div.fond-contenu {
+  background-color: rgb(24, 25, 30);
+  border: solid #2a2b32;
+  border-radius: 20px;
+  height: 500px;
+  width: 750px;
+  margin-left: 80px;
+}
+
+input.DeRe {
+  appearance: none; /* retire l'encoche */
+}
+label.depense,
+label.revenu {
+  display: inline-block; /* Permet de donner une hauteur et une largeur */
+  text-align: center;
+  padding-top: 30px;
+  height: 60px;
+  width: 300px;
+  border-radius: 20px;
+  background-color: #1f1e28;
+  border: solid #2a2b32;
+  color: #77798b;
+}
+/* 
+Quand le bouton radio est sélectionné (:checked),
+on cible le label depense etrevenu qui se trouve juste après avec +.
+Cela permet de modifier l'apparence des boutons
+lorsqu'ils sont sélectionné.
+*/
+
+input:checked + label.depense {
+  background-color: #f04444;
+  border: solid #f04444;
+  color: #f0efe8;
+}
+
+input:checked + label.revenu {
+  background-color: #b7f562;
+  border: solid #b7f562;
+  color: #000;
+}
