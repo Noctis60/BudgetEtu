@@ -58,22 +58,42 @@
             required
           />
           <label class="revenu" for="revenu">Revenu</label> <br />
-
-          <label for="description">DESCRIPTION</label>
-          <input type="text" id="description" name="description" required />
-
-          <input
-            type="number"
-            id="montant"
-            name="montant"
-            value="montant"
-            required
-          />
-          <label for="montant">MONTANT(€)</label>
-
-          <input type="date" name="date" id="date" value="date" required />
-          <label for="date">DATE</label>
-
+          <section class="conteneur-DesMon">
+            <div class="case1">
+              <label for="description">DESCRIPTION</label>
+              <input
+                class="case"
+                type="text"
+                id="description"
+                name="description"
+                placeholder="Ex: Course Carrefour"
+                required
+              />
+            </div>
+            <div class="case1">
+              <label for="montant">MONTANT(€)</label>
+              <input
+                class="case"
+                type="number"
+                id="montant"
+                name="montant"
+                value="montant"
+                placeholder="0.00 €"
+                required
+              />
+            </div>
+          </section>
+          <div class="DATE">
+            <label for="date">DATE</label>
+            <input
+              class="date"
+              type="date"
+              name="date"
+              id="date"
+              value="date"
+              required
+            />
+          </div>
           <h3>CATÉGORIE</h3>
           <section>
             <!-- Debut du bloc pour le choix des catégories -->

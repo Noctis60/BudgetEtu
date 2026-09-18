@@ -79,6 +79,7 @@ div.fond-contenu {
 
 input.DeRe {
   appearance: none; /* retire l'encoche */
+  padding-left: 22px;
 }
 label.depense,
 label.revenu {
@@ -109,4 +110,61 @@ input:checked + label.revenu {
   background-color: #b7f562;
   border: solid #b7f562;
   color: #000;
+}
+
+input.case {
+  appearance: none;
+  display: inline-block;
+  height: 60px;
+  width: 300px;
+  border-radius: 20px;
+  background-color: #1f1e28;
+  border: solid #2a2b32;
+  color: #77798b;
+}
+
+input.case:checked {
+  border: solid #b7f562;
+}
+
+section.conteneur-DesMon {
+  display: flex;
+  gap: 30px;
+  padding-left: 30px;
+  margin-top: 20px;
+  color: #77798b;
+}
+
+div.case1 {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+}
+input.case::placeholder {
+  padding-left: 10px;
+  font-weight: bold;
+  color: #77798b;
+}
+
+div.DATE {
+  display: flex;
+  flex-direction: column;
+  padding-left: 30px;
+  margin-top: 20px;
+  color: #77798b;
+}
+
+input.date {
+  appearance: none;
+  display: inline-block;
+  height: 60px;
+  width: 640px;
+  border-radius: 20px;
+  background-color: #1f1e28;
+  border: solid #2a2b32;
+  color: #77798b;
+}
+
+input.dete:checked {
+  border: solid #b7f562;
 }
