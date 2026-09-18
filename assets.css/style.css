@@ -209,3 +209,45 @@ label.autre {
   border: solid #2a2b32;
   color: #77798b;
 }
+
+input.encoche:checked + label.logement {
+  background-color: #292639;
+  color: #a78bfa;
+  border: solid #a78bfa;
+}
+
+input.encoche:checked + label.alimentation {
+  background-color: #342722;
+  color: #fb923c;
+  border: solid #fb923c;
+}
+
+input.encoche:checked + label.transport {
+  background-color: #213141;
+  color: #38bdf8;
+  border: solid #38bdf8;
+}
+
+input.encoche:checked + label.loisir {
+  background-color: #332331;
+  color: #f472b6;
+  border: solid #f472b6;
+}
+
+input.encoche:checked + label.etudes {
+  background-color: #2b3327;
+  color: #b8f563;
+  border: solid #b8f563;
+}
+
+input.encoche:checked + label.santé {
+  background-color: #1b2f2e;
+  color: #34d399;
+  border: solid #34d399;
+}
+
+input.encoche:checked + label.autre {
+  background-color: #272931;
+  color: #94a3b8;
+  border: solid #94a3b8;
+}
