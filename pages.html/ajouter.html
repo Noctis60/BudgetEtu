@@ -38,7 +38,8 @@
       <div class="fond-contenu">
         <form>
           <!-- Debut du Formulaire -->
-          <h3>TYPE</h3>
+          <!-- Catégorie Type -->
+          <h3 class="type">TYPE</h3>
           <input
             class="DeRe"
             type="radio"
@@ -58,8 +59,14 @@
             required
           />
           <label class="revenu" for="revenu">Revenu</label> <br />
+
+          <!-- Partie DESCRIPTION, MONTANT et DATE -->
+
           <section class="conteneur-DesMon">
+            <!-- Variable qui englobe les contenus Description et Montant  -->
             <div class="case1">
+              <!-- Varible qui englobe le texte Description et la case associer -->
+
               <label for="description">DESCRIPTION</label>
               <input
                 class="case"
@@ -71,6 +78,7 @@
               />
             </div>
             <div class="case1">
+              <!-- Varible qui englobe le texte Montant et la case associer -->
               <label for="montant">MONTANT(€)</label>
               <input
                 class="case"
@@ -83,6 +91,7 @@
               />
             </div>
           </section>
+          <!-- Varible qui englobe le texte Date et sa case -->
           <div class="DATE">
             <label for="date">DATE</label>
             <input

@@ -14,10 +14,11 @@ p {
   color: #f0efe8;
   opacity: 0.7;
 }
+/* Permet au contenus principale de ne pas s'afficher en dessous de la Navbar*/
 section.contenu-principal {
   margin-left: 370px;
 }
-
+/* Gère la Navbar*/
 div.colone {
   background-color: rgb(24, 25, 30);
   border: solid #2a2b32;
@@ -76,11 +77,17 @@ div.fond-contenu {
   width: 750px;
   margin-left: 80px;
 }
-
+h3.type {
+  margin-left: 35px;
+  margin-bottom: 3px;
+  color: #77798b;
+}
 input.DeRe {
   appearance: none; /* retire l'encoche */
   padding-left: 22px;
 }
+/* Gère le boutons Dépense et Revenu */
+
 label.depense,
 label.revenu {
   display: inline-block; /* Permet de donner une hauteur et une largeur */
@@ -98,6 +105,8 @@ Quand le bouton radio est sélectionné (:checked),
 on cible le label depense etrevenu qui se trouve juste après avec +.
 Cela permet de modifier l'apparence des boutons
 lorsqu'ils sont sélectionné.
+
+Cette partie gère le changement de couleur des boutons dépense et revenu
 */
 
 input:checked + label.depense {
@@ -111,6 +120,8 @@ input:checked + label.revenu {
   border: solid #b7f562;
   color: #000;
 }
+
+/* Cette parti gère l'aparence des cases description et montant*/
 
 input.case {
   appearance: none;
@@ -145,12 +156,14 @@ input.case::placeholder {
   font-weight: bold;
   color: #77798b;
 }
+/* Cette parti gère l'aparence de la case et du texte date*/
 
 div.DATE {
   display: flex;
   flex-direction: column;
   padding-left: 30px;
   margin-top: 20px;
+  row-gap: 10px;
   color: #77798b;
 }
 
@@ -165,6 +178,6 @@ input.date {
   color: #77798b;
 }
 
-input.dete:checked {
+input.date:checked {
   border: solid #b7f562;
 }
