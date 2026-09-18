@@ -73,7 +73,7 @@ div.fond-contenu {
   background-color: rgb(24, 25, 30);
   border: solid #2a2b32;
   border-radius: 20px;
-  height: 500px;
+  height: 900px;
   width: 750px;
   margin-left: 80px;
 }
@@ -180,4 +180,32 @@ input.date {
 
 input.date:checked {
   border: solid #b7f562;
+}
+
+/* Cette parti gère l'aparence des carte de la partie Catégorie*/
+section.catégorie {
+  justify-content: space-evenly;
+}
+
+input.encoche {
+  appearance: none;
+  padding-left: 22px;
+}
+
+label.logement,
+label.alimentation,
+label.transport,
+label.loisir,
+label.etudes,
+label.santé,
+label.autre {
+  display: inline-block; /* Permet de donner une hauteur et une largeur */
+  text-align: center;
+  padding-top: 30px;
+  height: 60px;
+  width: 100px;
+  border-radius: 20px;
+  background-color: #1f1e28;
+  border: solid #2a2b32;
+  color: #77798b;
 }

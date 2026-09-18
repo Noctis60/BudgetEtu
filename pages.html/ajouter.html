@@ -104,45 +104,72 @@
             />
           </div>
           <h3>CATÉGORIE</h3>
-          <section>
+          <section class="catégorie">
             <!-- Debut du bloc pour le choix des catégories -->
             <!-- Normalement dans le groupe radio un possède required cela saplique a tout ceux du meme nom  -->
             <input
+              class="encoche"
               type="radio"
               id="logement"
               name="catégorie"
               value="logement"
               required
             />
-            <label for="logement">Logement</label>
+            <label class="logement" for="logement">Logement</label>
 
             <input
+              class="encoche"
               type="radio"
               id="alimentation"
               name="catégorie"
               value="alimentation"
             />
-            <label for="alimentationt">Alimentation</label>
+            <label class="alimentation" for="alimentationt">Alimentation</label>
 
             <input
+              class="encoche"
               type="radio"
               id="transport"
               name="catégorie"
               value="transport"
             />
-            <label for="transport">Transport</label>
+            <label class="transport" for="transport">Transport</label>
 
-            <input type="radio" id="loisir" name="catégorie" value="loisir" />
-            <label for="loisir">Loisir</label>
+            <input
+              class="encoche"
+              type="radio"
+              id="loisir"
+              name="catégorie"
+              value="loisir"
+            />
+            <label class="loisir" for="loisir">Loisir</label>
 
-            <input type="radio" id="etudes" name="catégorie" value="etudes" />
-            <label for="etudes">Études</label>
+            <input
+              class="encoche"
+              type="radio"
+              id="etudes"
+              name="catégorie"
+              value="etudes"
+            />
+            <label class="etudes" for="etudes">Études</label>
 
-            <input type="radio" id="santé" name="catégorie" value="santé" />
-            <label for="santé">Santé</label>
+            <input
+              class="encoche"
+              type="radio"
+              id="santé"
+              name="catégorie"
+              value="santé"
+            />
+            <label class="santé" for="santé">Santé</label>
 
-            <input type="radio" id="autre" name="catégorie" value="autre" />
-            <label for="autre">Autre</label>
+            <input
+              class="encoche"
+              type="radio"
+              id="autre"
+              name="catégorie"
+              value="autre"
+            />
+            <label class="autre" for="autre">Autre</label>
           </section>
           <input type="button" value="Ajouter la transaction" />
         </form>
