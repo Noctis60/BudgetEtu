@@ -183,8 +183,17 @@ input.date:checked {
 }
 
 /* Cette parti gère l'aparence des carte de la partie Catégorie*/
+
+h3.categorie {
+  margin-left: 35px;
+  margin-bottom: 3px;
+  color: #77798b;
+}
 section.catégorie {
-  justify-content: space-evenly;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 25px;
+  gap: 10px;
 }
 
 input.encoche {
@@ -203,7 +212,7 @@ label.autre {
   text-align: center;
   padding-top: 30px;
   height: 60px;
-  width: 100px;
+  width: 135px;
   border-radius: 20px;
   background-color: #1f1e28;
   border: solid #2a2b32;
@@ -250,4 +259,19 @@ input.encoche:checked + label.autre {
   background-color: #272931;
   color: #94a3b8;
   border: solid #94a3b8;
+}
+
+input.bouton-ajout {
+  appearance: none;
+  display: inline-block; /* Permet de donner une hauteur et une largeur */
+  text-align: center;
+  margin-left: 30px;
+  margin-top: 30px;
+  height: 50px;
+  width: 650px;
+  border-radius: 20px;
+  background-color: rgb(183, 245, 98);
+  border: solid rgb(183, 245, 98);
+  font-weight: bold;
+  color: #000;
 }

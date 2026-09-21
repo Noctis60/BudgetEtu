@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <title>BudgetÉtu</title>
     <link rel="stylesheet" href="../assets.css/style.css" />
+    <script src="../assets.css/scipt.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -36,7 +37,7 @@
       <h1>Nouvelle transaction</h1>
       <p>Enregistré un revenu ou une dépense</p>
       <div class="fond-contenu">
-        <form>
+        <form id="formulaire">
           <!-- Debut du Formulaire -->
           <!-- Catégorie Type -->
           <h3 class="type">TYPE</h3>
@@ -48,7 +49,7 @@
             value="Dépense"
             required
           />
-          <label class="depense" for="depense">Dépense</label>
+          <label class="depense" for="depense">↓ Dépense </label>
 
           <input
             class="DeRe"
@@ -58,7 +59,7 @@
             value="Revenu"
             required
           />
-          <label class="revenu" for="revenu">Revenu</label> <br />
+          <label class="revenu" for="revenu"> ↑ Revenu</label> <br />
 
           <!-- Partie DESCRIPTION, MONTANT et DATE -->
 
@@ -171,7 +172,11 @@
             />
             <label class="autre" for="autre">Autre</label>
           </section>
-          <input type="button" value="Ajouter la transaction" />
+          <input
+            class="bouton-ajout"
+            type="button"
+            value="Ajouter la transaction"
+          />
         </form>
       </div>
     </section>
