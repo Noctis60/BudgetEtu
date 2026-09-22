@@ -275,3 +275,7 @@ input.bouton-ajout {
   font-weight: bold;
   color: #000;
 }
+/* Début du CSS de la page transaction */
+section.entete_transaction {
+  margin-left: 390px;
+}

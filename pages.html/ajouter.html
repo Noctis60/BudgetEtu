@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <title>BudgetÉtu</title>
     <link rel="stylesheet" href="../assets.css/style.css" />
-    <script src="../assets.css/scipt.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -56,7 +55,7 @@
             type="radio"
             id="revenu"
             name="type"
-            value="Revenu"
+            value="revenu"
             required
           />
           <label class="revenu" for="revenu"> ↑ Revenu</label> <br />
@@ -75,6 +74,7 @@
                 id="description"
                 name="description"
                 placeholder="Ex: Course Carrefour"
+                value="description"
                 required
               />
             </div>
@@ -86,7 +86,6 @@
                 type="number"
                 id="montant"
                 name="montant"
-                value="montant"
                 placeholder="0.00 €"
                 required
               />
@@ -95,14 +94,7 @@
           <!-- Varible qui englobe le texte Date et sa case -->
           <div class="DATE">
             <label for="date">DATE</label>
-            <input
-              class="date"
-              type="date"
-              name="date"
-              id="date"
-              value="date"
-              required
-            />
+            <input class="date" type="date" name="date" id="date" required />
           </div>
           <h3 class="categorie">CATÉGORIE</h3>
           <section class="catégorie">
@@ -173,10 +165,12 @@
             <label class="autre" for="autre">Autre</label>
           </section>
           <input
+            id="bouton-ajouter"
             class="bouton-ajout"
-            type="button"
+            type="submit"
             value="Ajouter la transaction"
           />
+          <script src="../assets.css/scipt.js"></script>
         </form>
       </div>
     </section>
