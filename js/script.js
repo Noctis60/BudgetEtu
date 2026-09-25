@@ -4,35 +4,49 @@ if (formulaire) {
   formulaire.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    let donnees = new FormData(formulaire); // récup les donnée du formulaire
+    let donnees = new FormData(formulaire); // récup les données du formulaire
 
     let transaction = {
-      montant: donnees.get("montant"), //Dans un objet, on utilise : pour associer une propriété à sa valeur.
+      montant: donnees.get("montant"),
       description: donnees.get("description"),
-      categorie: donnees.get("categorie"),
+      categorie: donnees.get("catégorie"),
       type: donnees.get("type"),
       date: donnees.get("date"),
     };
 
-    let transactionJSON = JSON.stringify(transaction);
-    localStorage.setItem("transaction", transactionJSON);
+    // Récupère les anciennes transactions
+    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+    // Ajoute la nouvelle transaction au tableau
+    transactions.push(transaction);
+
+    // Enregistre toutes les transactions
+    let transactionsJSON = JSON.stringify(transactions);
+    localStorage.setItem("transactions", transactionsJSON);
   });
 }
 
-let tab = document.getElementById("tableau"); //récup le tableau
+let tab = document.getElementById("tableau"); // Récup le tableau
+
 if (tab) {
   function tab_transaction() {
-    let transaction2 = JSON.parse(localStorage.getItem("transaction"));
+    // Récup toutes les transactions
+    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
 
-    if (transaction2) {
-      let newRow = tab.insertRow();
+    // boucle qui parcourt toutes les transactions
+    for (let i = 0; i < transactions.length; i++) {
+      let transaction2 = transactions[i];
 
+      let newRow = tab.insertRow(); // Crée une nouvelle ligne
+
+      // Création des 5 cellules
       let description = newRow.insertCell();
       let categorie = newRow.insertCell();
       let date = newRow.insertCell();
       let type = newRow.insertCell();
       let montant = newRow.insertCell();
 
+      // Met les info dans les cellules
       description.textContent = transaction2.description;
       categorie.textContent = transaction2.categorie;
       date.textContent = transaction2.date;

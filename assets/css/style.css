@@ -281,3 +281,17 @@ input.bouton-ajout {
 section.entete_transaction {
   margin-left: 390px;
 }
+
+table.table {
+  appearance: none;
+  border: solid #2a2b32;
+  background-color: rgb(24, 25, 30);
+  width: 1000px;
+  height: 40px;
+  border-radius: 30px;
+}
+
+th {
+  border-bottom: solid #2a2b32;
+  margin-left: 30px;
+}
