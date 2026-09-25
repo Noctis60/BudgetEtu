@@ -36,11 +36,13 @@ nav.main-nav {
   flex-direction: column;
   margin-left: 0px;
 }
+/* Les boutons de la navbar*/
 div.bouton {
   height: 70px;
   width: 350px;
   padding-top: 10px;
 }
+
 div.boutons-actif {
   height: 70px;
   width: 350px;
