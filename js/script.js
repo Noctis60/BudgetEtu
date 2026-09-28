@@ -59,12 +59,25 @@ if (tab) {
 }
 
 let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
-var solde = 0
+
+let solde = 0;
 
 for (let i = 0; i < transactions.length; i++) {
-      let transaction2 = transactions[i];
-      if transactions.type = revenus 
+  let transaction2 = transactions[i];
 
-      if transactions.type = depense
+  let montant = Number(transaction2.montant);
 
-      }
+  if (transaction2.type === "revenu") {
+    solde = solde + montant;
+  } else if (transaction2.type === "depense") {
+    solde = solde - montant;
+  }
+}
+
+//affiche le résultat dans la barre latérale
+let zoneSolde = document.getElementById("solde");
+
+if (zoneSolde) {
+  zoneSolde.innerHTML =
+    "<p>Solde du mois</p><h2>" + solde.toFixed(2) + " €</h2>";
+}
