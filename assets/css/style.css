@@ -69,6 +69,16 @@ a.boutons-actif {
   text-decoration: none;
   color: #0f0f13;
 }
+div.solde {
+  border: solid #2a2b32;
+  background-color: #202027;
+  border-radius: 20px;
+  height: 150px;
+  width: 300px;
+  margin-top: 150px;
+  margin-left: 30px;
+}
+
 /* Début du bloc CSS pour le form de la page ajouter */
 
 div.fond-contenu {
@@ -263,6 +273,18 @@ input.encoche:checked + label.autre {
   border: solid #94a3b8;
 }
 
+form:invalid {
+  input.bouton-ajout {
+    opacity: 0.3;
+  }
+}
+
+form:valid {
+  input.bouton-ajout {
+    opacity: 1;
+  }
+}
+
 input.bouton-ajout {
   appearance: none;
   display: inline-block; /* Permet de donner une hauteur et une largeur */
@@ -277,6 +299,12 @@ input.bouton-ajout {
   font-weight: bold;
   color: #000;
 }
+
+input.bouton-ajout:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
+}
+
 /* Début du CSS de la page transaction */
 section.entete_transaction {
   margin-left: 390px;
@@ -294,4 +322,13 @@ table.table {
 th {
   border-bottom: solid #2a2b32;
   margin-left: 30px;
+  color: #77798b;
+}
+td {
+  border-bottom: solid #2a2b32;
+  padding: 20px;
+  color: #f0efe8;
+}
+td:hover {
+  background-color: #202027;
 }

@@ -5,9 +5,9 @@
     <title>BudgetÉtu</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
   </head>
+
   <body>
     <header class="site-header">
-      <!-- bloc qui gère la navbar -->
       <div class="colone">
         <div class="logo">
           Logo
@@ -19,27 +19,33 @@
           <div class="bouton">
             <a class="boutons" href="../index.html">Aperçu</a>
           </div>
+
           <div class="bouton">
-            <a class="boutons" href="../pages.html/transaction.html"
-              >Transaction</a
-            >
+            <a class="boutons" href="../pages.html/transaction.html">
+              Transaction
+            </a>
           </div>
+
           <div class="boutons-actif">
-            <a class="boutons-actif" href="../pages.html/ajouter.html"
-              >Ajouter</a
-            >
+            <a class="boutons-actif" href="../pages.html/ajouter.html">
+              Ajouter
+            </a>
           </div>
         </nav>
       </div>
     </header>
+
     <section class="contenu-principal">
       <h1>Nouvelle transaction</h1>
+
       <p>Enregistré un revenu ou une dépense</p>
+
       <div class="fond-contenu">
         <form id="formulaire">
-          <!-- Debut du Formulaire -->
-          <!-- Catégorie Type -->
+          <!-- TYPE -->
+
           <h3 class="type">TYPE</h3>
+
           <input
             class="DeRe"
             type="radio"
@@ -48,7 +54,8 @@
             value="Dépense"
             required
           />
-          <label class="depense" for="depense">↓ Dépense </label>
+
+          <label class="depense" for="depense"> ↓ Dépense </label>
 
           <input
             class="DeRe"
@@ -58,29 +65,30 @@
             value="revenu"
             required
           />
-          <label class="revenu" for="revenu"> ↑ Revenu</label> <br />
 
-          <!-- Partie DESCRIPTION, MONTANT et DATE -->
+          <label class="revenu" for="revenu"> ↑ Revenu </label>
+
+          <br />
+
+          <!-- DESCRIPTION ET MONTANT -->
 
           <section class="conteneur-DesMon">
-            <!-- Variable qui englobe les contenus Description et Montant  -->
             <div class="case1">
-              <!-- Varible qui englobe le texte Description et la case associer -->
+              <label for="description"> DESCRIPTION </label>
 
-              <label for="description">DESCRIPTION</label>
               <input
                 class="case"
                 type="text"
                 id="description"
                 name="description"
                 placeholder="Ex: Course Carrefour"
-                value="description"
                 required
               />
             </div>
+
             <div class="case1">
-              <!-- Varible qui englobe le texte Montant et la case associer -->
-              <label for="montant">MONTANT(€)</label>
+              <label for="montant"> MONTANT(€) </label>
+
               <input
                 class="case"
                 type="number"
@@ -91,15 +99,20 @@
               />
             </div>
           </section>
-          <!-- Varible qui englobe le texte Date et sa case -->
+
+          <!-- DATE -->
+
           <div class="DATE">
-            <label for="date">DATE</label>
+            <label for="date"> DATE </label>
+
             <input class="date" type="date" name="date" id="date" required />
           </div>
+
+          <!--CATÉGORIE-->
+
           <h3 class="categorie">CATÉGORIE</h3>
+
           <section class="catégorie">
-            <!-- Debut du bloc pour le choix des catégories -->
-            <!-- Normalement dans le groupe radio un possède required cela saplique a tout ceux du meme nom  -->
             <input
               class="encoche"
               type="radio"
@@ -108,7 +121,8 @@
               value="logement"
               required
             />
-            <label class="logement" for="logement">Logement</label>
+
+            <label class="logement" for="logement"> Logement </label>
 
             <input
               class="encoche"
@@ -117,7 +131,10 @@
               name="catégorie"
               value="alimentation"
             />
-            <label class="alimentation" for="alimentation">Alimentation</label>
+
+            <label class="alimentation" for="alimentation">
+              Alimentation
+            </label>
 
             <input
               class="encoche"
@@ -126,7 +143,8 @@
               name="catégorie"
               value="transport"
             />
-            <label class="transport" for="transport">Transport</label>
+
+            <label class="transport" for="transport"> Transport </label>
 
             <input
               class="encoche"
@@ -135,7 +153,8 @@
               name="catégorie"
               value="loisir"
             />
-            <label class="loisir" for="loisir">Loisir</label>
+
+            <label class="loisir" for="loisir"> Loisir </label>
 
             <input
               class="encoche"
@@ -144,7 +163,8 @@
               name="catégorie"
               value="etudes"
             />
-            <label class="etudes" for="etudes">Études</label>
+
+            <label class="etudes" for="etudes"> Études </label>
 
             <input
               class="encoche"
@@ -153,7 +173,8 @@
               name="catégorie"
               value="santé"
             />
-            <label class="santé" for="santé">Santé</label>
+
+            <label class="santé" for="santé"> Santé </label>
 
             <input
               class="encoche"
@@ -162,17 +183,20 @@
               name="catégorie"
               value="autre"
             />
-            <label class="autre" for="autre">Autre</label>
+
+            <label class="autre" for="autre"> Autre </label>
           </section>
+
           <input
             id="bouton-ajouter"
             class="bouton-ajout"
             type="submit"
             value="Ajouter la transaction"
           />
-          <script src="../js/script.js"></script>
         </form>
       </div>
     </section>
+
+    <script src="../js/script.js"></script>
   </body>
 </html>

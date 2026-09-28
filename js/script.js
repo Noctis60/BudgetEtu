@@ -57,3 +57,14 @@ if (tab) {
 
   tab_transaction();
 }
+
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+var solde = 0
+
+for (let i = 0; i < transactions.length; i++) {
+      let transaction2 = transactions[i];
+      if transactions.type = revenus 
+
+      if transactions.type = depense
+
+      }
