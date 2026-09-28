@@ -332,3 +332,18 @@ td {
 td:hover {
   background-color: #202027;
 }
+
+/* Debut page index */
+section.carte {
+  display: flex;
+  gap: 30px;
+}
+div.revenu-total,
+div.depense-total,
+div.solde-total {
+  border: solid #2a2b32;
+  background-color: #202027;
+  border-radius: 20px;
+  height: 150px;
+  width: 300px;
+}

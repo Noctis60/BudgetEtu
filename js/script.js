@@ -60,24 +60,40 @@ if (tab) {
 
 let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
 
-let solde = 0;
+let totalRevenus = 0;
+let totalDepenses = 0;
 
 for (let i = 0; i < transactions.length; i++) {
   let transaction2 = transactions[i];
-
   let montant = Number(transaction2.montant);
 
   if (transaction2.type === "revenu") {
-    solde = solde + montant;
+    totalRevenus = totalRevenus + montant;
   } else if (transaction2.type === "depense") {
-    solde = solde - montant;
+    totalDepenses = totalDepenses + montant;
   }
 }
 
-//affiche le résultat dans la barre latérale
-let zoneSolde = document.getElementById("solde");
+let solde = totalRevenus - totalDepenses;
 
+// navbar
+let zoneSolde = document.getElementById("solde");
 if (zoneSolde) {
   zoneSolde.innerHTML =
     "<p>Solde du mois</p><h2>" + solde.toFixed(2) + " €</h2>";
+}
+//Carte
+let carteRevenus = document.getElementById("revenu-total");
+if (carteRevenus) {
+  carteRevenus.textContent = totalRevenus.toFixed(2) + " €";
+}
+
+let carteDepenses = document.getElementById("depense-total");
+if (carteDepenses) {
+  carteDepenses.textContent = totalDepenses.toFixed(2) + " €";
+}
+
+let carteSolde = document.getElementById("solde-total");
+if (carteSolde) {
+  carteSolde.textContent = solde.toFixed(2) + " €";
 }
