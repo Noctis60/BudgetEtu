@@ -347,3 +347,22 @@ div.solde-total {
   height: 150px;
   width: 300px;
 }
+section.apercu {
+  display: flex;
+  margin-top: 30px;
+  gap: 50px;
+}
+div.depense_catégorie {
+  border: solid #2a2b32;
+  background-color: #202027;
+  border-radius: 20px;
+  height: 350px;
+  width: 500px;
+}
+div.transaction_recente {
+  border: solid #2a2b32;
+  background-color: #202027;
+  border-radius: 20px;
+  height: 350px;
+  width: 500px;
+}

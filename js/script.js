@@ -97,3 +97,29 @@ let carteSolde = document.getElementById("solde-total");
 if (carteSolde) {
   carteSolde.textContent = solde.toFixed(2) + " €";
 }
+// Apercu dépense
+
+let apercu_depense = document.getElementById("apercu_depense");
+let totaux = {};
+
+for (let i = 0; i < transactions.length; i++) {
+  let transaction = transactions[i];
+  if (transaction.type === "depense") {
+    let categorie = transaction.categorie;
+    let montant = Number(transaction.montant);
+
+    if (typeof totaux[categorie] === "undefined") totaux[categorie] = 0;
+
+    totaux[categorie] = totaux[categorie] + montant;
+  }
+}
+console.log(totaux);
+let liste = Object.entries(totaux);
+liste.sort((a, b) => b[1] - a[1]);
+
+console.log(liste);
+
+for (let [categorie, total] of liste) {
+  let pourcentage = Math.round((total / totalDepenses) * 100);
+  console.log(pourcentage);
+}
