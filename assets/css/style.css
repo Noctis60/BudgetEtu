@@ -212,7 +212,6 @@ input.encoche {
   appearance: none;
   padding-left: 22px;
 }
-
 label.logement,
 label.alimentation,
 label.transport,
@@ -220,15 +219,24 @@ label.loisir,
 label.etudes,
 label.santé,
 label.autre {
-  display: inline-block; /* Permet de donner une hauteur et une largeur */
-  text-align: center;
-  padding-top: 30px;
-  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 90px;
   width: 135px;
   border-radius: 20px;
   background-color: #1f1e28;
   border: solid #2a2b32;
   color: #77798b;
+  cursor: pointer;
+}
+
+section.catégorie label img {
+  width: 32px;
+  height: 32px;
 }
 
 input.encoche:checked + label.logement {
