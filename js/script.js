@@ -99,7 +99,7 @@ if (carteSolde) {
 }
 // Apercu dépense
 
-let apercu_depense = document.getElementById("apercu_depense");
+let depense_categorie = document.getElementById("depense_categorie");
 let totaux = {};
 
 for (let i = 0; i < transactions.length; i++) {
@@ -119,7 +119,60 @@ liste.sort((a, b) => b[1] - a[1]);
 
 console.log(liste);
 
-for (let [categorie, total] of liste) {
-  let pourcentage = Math.round((total / totalDepenses) * 100);
-  console.log(pourcentage);
+let couleurs = {
+  logement: "#a78bfa",
+  alimentation: "#fb923c",
+  etudes: "#b6f55a",
+  transport: "#38bdf8",
+  santé: "#34d399",
+  loisir: "#f472b6",
+  autre: "#94a3b8",
+};
+
+if (depense_categorie) {
+  for (let [categorie, total] of liste) {
+    let pourcentage = Math.round((total / totalDepenses) * 100);
+
+    let ligne = document.createElement("div");
+    ligne.className = "ligne_categorie";
+
+    let infos = document.createElement("div");
+    infos.className = "infos_categorie";
+
+    let haut = document.createElement("div");
+    haut.className = "haut_categorie";
+
+    let nom = document.createElement("span");
+    nom.className = "nom_categorie";
+    nom.textContent = categorie;
+
+    let montant = document.createElement("span");
+    montant.className = "montant_categorie";
+    montant.textContent = total + "€";
+
+    let fondBarre = document.createElement("div");
+    fondBarre.className = "fond_barre";
+
+    let barre = document.createElement("div");
+    barre.className = "barre";
+    barre.style.width = pourcentage + "%";
+    barre.style.background = couleurs[categorie];
+
+    let pourcentageTexte = document.createElement("span");
+    pourcentageTexte.className = "pourcentage_categorie";
+    pourcentageTexte.textContent = pourcentage + "%";
+
+    haut.appendChild(nom);
+    haut.appendChild(montant);
+
+    fondBarre.appendChild(barre);
+
+    infos.appendChild(haut);
+    infos.appendChild(fondBarre);
+
+    ligne.appendChild(infos);
+    ligne.appendChild(pourcentageTexte);
+
+    depense_categorie.appendChild(ligne);
+  }
 }

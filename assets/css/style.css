@@ -70,9 +70,9 @@ a.boutons-actif {
   color: #0f0f13;
 }
 div.solde {
-  border: solid #2a2b32;
-  background-color: #202027;
-  border-radius: 20px;
+  background: #16161d;
+  border: 1px solid #16161d;
+  border-radius: 24px;
   height: 150px;
   width: 300px;
   margin-top: 150px;
@@ -341,9 +341,9 @@ section.carte {
 div.revenu-total,
 div.depense-total,
 div.solde-total {
-  border: solid #2a2b32;
-  background-color: #202027;
-  border-radius: 20px;
+  background: #16161d;
+  border: 1px solid #2a2a35;
+  border-radius: 24px;
   height: 150px;
   width: 300px;
 }
@@ -360,9 +360,79 @@ div.depense_catégorie {
   width: 500px;
 }
 div.transaction_recente {
-  border: solid #2a2b32;
-  background-color: #202027;
-  border-radius: 20px;
+  background: #16161d;
+  border: 1px solid #2a2a35;
+  border-radius: 24px;
   height: 350px;
   width: 500px;
+}
+
+section.apercu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+div.depense_categorie,
+div.transaction_recente {
+  background: #16161d;
+  border: 1px solid #2a2a35;
+  border-radius: 24px;
+  padding: 30px;
+}
+
+div.depense_categorie h3,
+div.transaction_recente h3 {
+  margin: 0 0 25px 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+div.ligne_categorie {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+div.infos_categorie {
+  flex: 1;
+}
+
+div.haut_categorie {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+span.nom_categorie {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+span.montant_categorie {
+  color: #8a8a9a;
+  font-size: 14px;
+}
+
+span.pourcentage_categorie {
+  width: 45px;
+  text-align: right;
+  color: #8a8a9a;
+  font-size: 14px;
+}
+
+div.fond_barre {
+  height: 6px;
+  background: #24242f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+div.barre {
+  height: 100%;
+  background: #b6f55a;
+  border-radius: 10px;
 }
