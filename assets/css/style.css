@@ -318,6 +318,29 @@ section.entete_transaction {
   margin-left: 390px;
 }
 
+button.btn_filtre.actif {
+  background: #b6f55a;
+  color: #111;
+}
+/* Gere l'apparence des badges de catégorie et de type */
+span.badge_categorie,
+span.badge_type {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+span.montant_revenu {
+  color: #b6f55a;
+  font-weight: bold;
+}
+
+span.montant_depense {
+  color: #f0efe8;
+  font-weight: bold;
+}
 table.table {
   appearance: none;
   border: solid #2a2b32;

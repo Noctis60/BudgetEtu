@@ -28,37 +28,157 @@ if (formulaire) {
 
 let tab = document.getElementById("tableau"); // Récup le tableau
 
-if (tab) {
-  function tab_transaction() {
-    // Récup toutes les transactions
-    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+let infosCategories = {
+  logement: { emoji: "🏠", couleurTexte: "#a78bfa", couleurFond: "#a78bfa26" },
+  alimentation: {
+    emoji: "🥑",
+    couleurTexte: "#fb923c",
+    couleurFond: "#fb923c26",
+  },
+  etudes: { emoji: "📚", couleurTexte: "#b6f55a", couleurFond: "#b6f55a26" },
+  transport: { emoji: "🚌", couleurTexte: "#38bdf8", couleurFond: "#38bdf826" },
+  santé: { emoji: "💊", couleurTexte: "#34d399", couleurFond: "#34d39926" },
+  loisir: { emoji: "🎮", couleurTexte: "#f472b6", couleurFond: "#f472b626" },
+  autre: { emoji: "📦", couleurTexte: "#94a3b8", couleurFond: "#94a3b826" },
+};
 
-    // boucle qui parcourt toutes les transactions
-    for (let i = 0; i < transactions.length; i++) {
-      let transaction2 = transactions[i];
+let infosParDefaut = {
+  emoji: "📦",
+  couleurTexte: "#94a3b8",
+  couleurFond: "#94a3b826",
+};
 
-      let newRow = tab.insertRow(); // Crée une nouvelle ligne
+let moisAbreges = [
+  "Jan.",
+  "Fév.",
+  "Mars",
+  "Avr.",
+  "Mai",
+  "Juin",
+  "Juil.",
+  "Août",
+  "Sep.",
+  "Oct.",
+  "Nov.",
+  "Déc.",
+];
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+let filtreActif = "tous";
 
-      // Création des 5 cellules
-      let description = newRow.insertCell();
-      let categorie = newRow.insertCell();
-      let date = newRow.insertCell();
-      let type = newRow.insertCell();
-      let montant = newRow.insertCell();
-
-      // Met les info dans les cellules
-      description.textContent = transaction2.description;
-      categorie.textContent = transaction2.categorie;
-      date.textContent = transaction2.date;
-      type.textContent = transaction2.type;
-      montant.textContent = transaction2.montant;
-    }
-  }
-
-  tab_transaction();
+function trierParDate(tableau) {
+  let copie = tableau.slice();
+  copie.sort((a, b) => new Date(b.date) - new Date(a.date));
+  return copie;
 }
 
-let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+function formaterDate(texteDate) {
+  let d = new Date(texteDate);
+  let jour = d.getDate();
+  let mois = moisAbreges[d.getMonth()];
+  let annee = d.getFullYear();
+  return jour + " " + mois + " " + annee;
+}
+
+function formaterMontant(montant, type) {
+  let montantFormate = Number(montant).toFixed(2).replace(".", ",") + " €";
+  if (type === "depense") {
+    montantFormate = "-" + montantFormate;
+  } else if (type === "revenu") {
+    montantFormate = "+" + montantFormate;
+  }
+  return montantFormate;
+}
+
+function creerBadgeCategorie(categorie) {
+  let cle = categorie.toLowerCase();
+  let infos = infosCategories[cle] || infosParDefaut;
+
+  let badge = document.createElement("span");
+  badge.className = "badge_categorie";
+  badge.style.backgroundColor = infos.couleurFond;
+  badge.style.color = infos.couleurTexte;
+  badge.textContent =
+    infos.emoji + " " + categorie.charAt(0).toUpperCase() + categorie.slice(1);
+
+  return badge;
+}
+function creerBadgeType(type) {
+  let badge = document.createElement("span");
+  badge.className = "badge_type";
+  if (type === "depense") {
+    badge.style.backgroundColor = "#f87171";
+    badge.style.color = "#ffffff";
+    badge.textContent = "Dépense";
+  } else if (type === "revenu") {
+    badge.style.backgroundColor = "#34d399";
+    badge.style.color = "#ffffff";
+    badge.textContent = "Revenu";
+  }
+  return badge;
+}
+
+function afficherTableau(filtre) {
+  let corps = document.getElementById("tableau");
+  corps.innerHTML = ""; // Vide le tableau avant de le remplir
+
+  let liste = trierParDate(transactions);
+  if (filtre !== "tous") {
+    liste = liste.filter((transaction) => transaction.type === filtre);
+  }
+
+  for (let i = 0; i < liste.length; i++) {
+    let transaction = liste[i];
+
+    let ligne = corps.insertRow();
+    let c1 = ligne.insertCell();
+    let c2 = ligne.insertCell();
+    let c3 = ligne.insertCell();
+    let c4 = ligne.insertCell();
+    let c5 = ligne.insertCell();
+
+    c1.textContent = transaction.description;
+    c2.appendChild(creerBadgeCategorie(transaction.categorie));
+    c3.textContent = formaterDate(transaction.date);
+    c4.appendChild(creerBadgeType(transaction.type));
+
+    let spanMontant = document.createElement("span");
+    spanMontant.textContent = formaterMontant(
+      transaction.montant,
+      transaction.type,
+    );
+    if (transaction.type === "revenu") {
+      spanMontant.className = "montant_revenu";
+    } else {
+      spanMontant.className = "montant_depense";
+    }
+    c5.appendChild(spanMontant);
+  }
+
+  let compteur = document.getElementById("compteur");
+  if (compteur) {
+    compteur.textContent = liste.length;
+  }
+}
+function activerFiltres() {
+  let boutons = document.querySelectorAll(".btn_filtre");
+
+  for (let b of boutons) {
+    b.addEventListener("click", function () {
+      for (let x of boutons) {
+        x.classList.remove("actif");
+      }
+
+      b.classList.add("actif");
+      filtreActif = b.dataset.filtre;
+      afficherTableau(filtreActif);
+    });
+  }
+}
+
+if (document.getElementById("tableau")) {
+  afficherTableau("tous");
+  activerFiltres();
+}
 
 let totalRevenus = 0;
 let totalDepenses = 0;

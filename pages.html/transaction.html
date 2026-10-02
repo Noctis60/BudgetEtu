@@ -30,9 +30,18 @@
       </div>
     </header>
     <section class="entete_transaction">
-      <h3>Transaction</h3>
-      <p>12 entrées</p>
-      <div class="tab">
+      <section class="entete bouton">
+        <div class="bloc_titre">
+          <h3>Transaction</h3>
+          <p><span class="compteur" id="compteur">12</span> entrées</p>
+        </div>
+        <div class="bouton_filtre">
+          <button class="btn_filtre actif" data-filtre="tous">Tous</button>
+          <button class="btn_filtre" data-filtre="revenu">Revenu</button>
+          <button class="btn_filtre" data-filtre="depense">Dépense</button>
+        </div>
+      </section>
+      <div class="carte_tableau">
         <table class="table">
           <thead>
             <tr>
