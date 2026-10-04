@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="UTF-8" />
     <title>BudgetÉtu</title>
     <link rel="stylesheet" href="assets/css/style.css" />
@@ -11,25 +12,23 @@
         <div class="logo">
           <img
             class="logo_img"
-            src="../assets/image.svg/logo.svg"
+            src="assets/image.svg/logo.svg"
             alt="Logo BudgetÉtu"
           />
           <div class="logo_texte">
             <p class="Budget">BudgetÉtu</p>
-            <p class="Budget-botom">Septembre 2026</p>
+            <p class="Budget-botom">Octobre 2026</p>
           </div>
         </div>
         <nav class="main-nav">
           <div class="boutons-actif">
-            <a class="boutons-actif" href="#aperçu">Aperçu</a>
+            <a class="boutons-actif" href="index.html">Aperçu</a>
           </div>
           <div class="bouton">
-            <a class="boutons" href="pages.html/transaction.html"
-              >Transaction</a
-            >
+            <a class="boutons" href="pages/transaction.html">Transaction</a>
           </div>
           <div class="bouton">
-            <a class="boutons" href="pages.html/ajouter.html">Ajouter</a>
+            <a class="boutons" href="pages/ajouter.html">Ajouter</a>
           </div>
           <div class="solde" id="solde"></div>
         </nav>
@@ -59,9 +58,7 @@
         <div class="transaction_recente">
           <div class="entete_carte">
             <h3>Transactions récentes</h3>
-            <a class="voir_tout" href="pages.html/transaction.html"
-              >Voir tout →</a
-            >
+            <a class="voir_tout" href="pages/transaction.html">Voir tout →</a>
           </div>
           <div id="transactions_recentes"></div>
         </div>
