@@ -70,13 +70,13 @@ function trierParDate(tableau) {
   copie.sort((a, b) => new Date(b.date) - new Date(a.date));
   return copie;
 }
-
-function formaterDate(texteDate) {
-  let d = new Date(texteDate);
-  let jour = d.getDate();
-  let mois = moisAbreges[d.getMonth()];
-  let annee = d.getFullYear();
-  return jour + " " + mois + " " + annee;
+function formaterDate(texteDate, avecAnnee = true) {
+  let d = new Date(texteDate + "T00:00:00");
+  let resultat = d.getDate() + " " + moisAbreges[d.getMonth()];
+  if (avecAnnee) {
+    resultat = resultat + " " + d.getFullYear();
+  }
+  return resultat;
 }
 
 function formaterMontant(montant, type) {
@@ -106,12 +106,12 @@ function creerBadgeType(type) {
   let badge = document.createElement("span");
   badge.className = "badge_type";
   if (type === "depense") {
-    badge.style.backgroundColor = "#f87171";
+    badge.style.backgroundColor = "#f04444";
     badge.style.color = "#ffffff";
     badge.textContent = "Dépense";
   } else if (type === "revenu") {
-    badge.style.backgroundColor = "#34d399";
-    badge.style.color = "#ffffff";
+    badge.style.backgroundColor = "#b6f55a";
+    badge.style.color = "#0f0f13";
     badge.textContent = "Revenu";
   }
   return badge;
@@ -196,11 +196,26 @@ for (let i = 0; i < transactions.length; i++) {
 
 let solde = totalRevenus - totalDepenses;
 
+let pourcentageBudget = 0;
+if (totalRevenus > 0) {
+  pourcentageBudget = Math.round((totalDepenses / totalRevenus) * 100);
+}
+let largeurBarre = Math.min(pourcentageBudget, 100);
+
 // navbar
 let zoneSolde = document.getElementById("solde");
 if (zoneSolde) {
   zoneSolde.innerHTML =
-    "<p>Solde du mois</p><h2>" + solde.toFixed(2) + " €</h2>";
+    "<p>Solde du mois</p>" +
+    "<h2>" +
+    solde.toFixed(2) +
+    " €</h2>" +
+    '<div class="budget_haut"><span>Budget</span><span>' +
+    pourcentageBudget +
+    "%</span></div>" +
+    '<div class="budget_fond"><div class="budget_barre" style="width:' +
+    largeurBarre +
+    '%"></div></div>';
 }
 //Carte
 let carteRevenus = document.getElementById("revenu-total");
@@ -216,6 +231,9 @@ if (carteDepenses) {
 let carteSolde = document.getElementById("solde-total");
 if (carteSolde) {
   carteSolde.textContent = solde.toFixed(2) + " €";
+  if (solde < 0) {
+    carteSolde.style.color = "#f04444";
+  }
 }
 // Apercu dépense
 
@@ -238,17 +256,7 @@ let liste = Object.entries(totaux);
 liste.sort((a, b) => b[1] - a[1]);
 
 console.log(liste);
-
-let couleurs = {
-  logement: "#a78bfa",
-  alimentation: "#fb923c",
-  etudes: "#b6f55a",
-  transport: "#38bdf8",
-  santé: "#34d399",
-  loisir: "#f472b6",
-  autre: "#94a3b8",
-};
-
+// Dépenses par catégorie
 if (depense_categorie) {
   for (let [categorie, total] of liste) {
     let pourcentage = Math.round((total / totalDepenses) * 100);
@@ -262,9 +270,10 @@ if (depense_categorie) {
     let haut = document.createElement("div");
     haut.className = "haut_categorie";
 
+
     let nom = document.createElement("span");
     nom.className = "nom_categorie";
-    nom.textContent = categorie;
+    nom.textContent = categorie.charAt(0).toUpperCase() + categorie.slice(1);
 
     let montant = document.createElement("span");
     montant.className = "montant_categorie";
@@ -276,7 +285,8 @@ if (depense_categorie) {
     let barre = document.createElement("div");
     barre.className = "barre";
     barre.style.width = pourcentage + "%";
-    barre.style.background = couleurs[categorie];
+    let infosBarre = infosCategories[categorie.toLowerCase()] || infosParDefaut;
+    barre.style.background = infosBarre.couleurTexte;
 
     let pourcentageTexte = document.createElement("span");
     pourcentageTexte.className = "pourcentage_categorie";
@@ -294,5 +304,59 @@ if (depense_categorie) {
     ligne.appendChild(pourcentageTexte);
 
     depense_categorie.appendChild(ligne);
+  }
+}
+
+// Transactions récentes
+let zoneRecentes = document.getElementById("transactions_recentes");
+
+if (zoneRecentes) {
+  let recentes = trierParDate(transactions).slice(0, 5);
+
+  if (recentes.length === 0) {
+    let vide = document.createElement("p");
+    vide.textContent = "Aucune transaction";
+    zoneRecentes.appendChild(vide);
+  }
+
+  for (let t of recentes) {
+    let cle = (t.categorie || "").toLowerCase();
+    let infosCat = infosCategories[cle] || infosParDefaut;
+
+    let ligneRecente = document.createElement("div");
+    ligneRecente.className = "ligne_recente";
+
+    let iconeRecente = document.createElement("div");
+    iconeRecente.className = "icone_recente";
+    iconeRecente.textContent = infosCat.emoji;
+    iconeRecente.style.backgroundColor = infosCat.couleurFond;
+
+    let texteRecent = document.createElement("div");
+    texteRecent.className = "texte_recent";
+
+    let descriptionRecente = document.createElement("span");
+    descriptionRecente.className = "description_recente";
+    descriptionRecente.textContent = t.description;
+
+    let dateRecente = document.createElement("span");
+    dateRecente.className = "date_recente";
+    dateRecente.textContent = formaterDate(t.date, false);
+
+    let montantRecent = document.createElement("span");
+    montantRecent.textContent = formaterMontant(t.montant, t.type);
+    if (t.type === "revenu") {
+      montantRecent.className = "montant_revenu";
+    } else {
+      montantRecent.className = "montant_depense";
+    }
+
+    texteRecent.appendChild(descriptionRecente);
+    texteRecent.appendChild(dateRecente);
+
+    ligneRecente.appendChild(iconeRecente);
+    ligneRecente.appendChild(texteRecent);
+    ligneRecente.appendChild(montantRecent);
+
+    zoneRecentes.appendChild(ligneRecente);
   }
 }

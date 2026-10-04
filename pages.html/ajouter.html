@@ -10,9 +10,15 @@
     <header class="site-header">
       <div class="colone">
         <div class="logo">
-          Logo
-          <p class="Budget">BudgetÉtu</p>
-          <p class="Budget-botom">Septembre 2026</p>
+          <img
+            class="logo_img"
+            src="../assets/image.svg/logo.svg"
+            alt="Logo BudgetÉtu"
+          />
+          <div class="logo_texte">
+            <p class="Budget">BudgetÉtu</p>
+            <p class="Budget-botom">Septembre 2026</p>
+          </div>
         </div>
 
         <nav class="main-nav">
@@ -47,29 +53,27 @@
 
           <h3 class="type">TYPE</h3>
 
-          <input
-            class="DeRe"
-            type="radio"
-            id="depense"
-            name="type"
-            value="depense"
-            required
-          />
+          <div class="choix_type">
+            <input
+              class="DeRe"
+              type="radio"
+              id="depense"
+              name="type"
+              value="depense"
+              required
+            />
+            <label class="depense" for="depense"> ↓ Dépense </label>
 
-          <label class="depense" for="depense"> ↓ Dépense </label>
-
-          <input
-            class="DeRe"
-            type="radio"
-            id="revenu"
-            name="type"
-            value="revenu"
-            required
-          />
-
-          <label class="revenu" for="revenu"> ↑ Revenu </label>
-
-          <br />
+            <input
+              class="DeRe"
+              type="radio"
+              id="revenu"
+              name="type"
+              value="revenu"
+              required
+            />
+            <label class="revenu" for="revenu"> ↑ Revenu </label>
+          </div>
 
           <!-- DESCRIPTION ET MONTANT -->
 
@@ -112,7 +116,7 @@
           <!--CATÉGORIE-->
 
           <h3 class="categorie">CATÉGORIE</h3>
-          <section class="catégorie">
+          <section class="categorie">
             <input
               class="encoche"
               type="radio"

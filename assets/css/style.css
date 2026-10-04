@@ -1,216 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+/* VARIABLE QUI CENTRALISE LES COULEUR POLICE ET DIMENSSIONS*/
+:root {
+  --fond-page: #0f0f13;
+  --fond-nav: #18191e; /* navbar, formulaire, tableau */
+  --fond-carte: #16161d; /* cartes de l'aperçu, carte solde */
+  --fond-champ: #1f1e28;
+  --fond-survol: #202027;
+  --fond-piste: #24242f;
+  --bordure: #2a2b32;
+  --texte: #f0efe8;
+  --gris: #8a8a9a;
+  --vert: #b6f55a;
+  --vert-fond: #b6f55a26;
+  --rouge: #f04444;
+  --rouge-fond: #f0444426;
+
+  --c-logement: #a78bfa;
+  --c-logement-fond: #a78bfa26;
+  --c-alimentation: #fb923c;
+  --c-alimentation-fond: #fb923c26;
+  --c-etudes: #b6f55a;
+  --c-etudes-fond: #b6f55a26;
+  --c-transport: #38bdf8;
+  --c-transport-fond: #38bdf826;
+  --c-sante: #34d399;
+  --c-sante-fond: #34d39926;
+  --c-loisir: #f472b6;
+  --c-loisir-fond: #f472b626;
+  --c-autre: #94a3b8;
+  --c-autre-fond: #94a3b826;
+
+  --police: "Outfit", sans-serif;
+  --police-chiffres: "JetBrains Mono", "Courier New", monospace;
+  --largeur-nav: 360px;
+}
+
+*,  /*Selectione tous les élément de la page*/
+*::before,
+*::after {
+  box-sizing: border-box; /* Inclut padding + bordure dans la taille */
+}
+
 body {
-  background: #0f0f13;
+  margin: 0;
+  font-family: var(--police);
+  background: var(--fond-page);
+  color: var(--texte);
 }
-h1 {
-  color: #f0efe8;
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
-h3 {
-  color: #f0efe8;
-}
-p.Budget {
-  color: #f0efe8;
-}
+
+h1,
+h3,
 p {
-  color: #f0efe8;
+  color: var(--texte);
+}
+
+p {
   opacity: 0.7;
 }
-/* Permet au contenus principale de ne pas s'afficher en dessous de la Navbar*/
-section.contenu-principal {
-  margin-left: 370px;
+
+/* Police des chiffres */
+#revenu-total,
+#depense-total,
+#solde-total,
+div.solde h2,
+span.montant_revenu,
+span.montant_depense,
+#compteur {
+  font-family: var(--police-chiffres);
+  font-weight: 700;
 }
-/* Gère la Navbar*/
+
+span.montant_categorie,
+span.pourcentage_categorie,
+span.date_recente,
+div.budget_haut span:last-child,
+td:nth-child(3) {
+  font-family: var(--police-chiffres);
+  font-weight: 500;
+}
+
+/*Partie qui gère la NAVBAR et le contenu de la page*/
 div.colone {
-  background-color: rgb(24, 25, 30);
-  border: solid #2a2b32;
   position: fixed;
-  width: 358px;
-  left: 0px;
-  top: 0px;
-}
-div.logo {
-  border-bottom: solid #2a2b32;
-}
-nav.main-nav {
-  height: 100ch;
-  padding-top: 20px;
+  top: 0;
+  left: 0;
+  bottom: 0; /* hauteur = hauteur de la fenêtre */
+  width: var(--largeur-nav);
+  display: flex;
   flex-direction: column;
-  margin-left: 0px;
+  overflow-y: auto; /* si fenêtre trop basse, la navbar défile */
+  background-color: var(--fond-nav);
+  border-right: 1px solid var(--bordure);
 }
-/* Les boutons de la navbar*/
-div.bouton {
-  height: 70px;
-  width: 350px;
-  padding-top: 10px;
+
+div.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 25px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+img.logo_img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+div.logo_texte p {
+  margin: 0;
+}
+
+div.logo_texte p.Budget {
+  font-weight: 700;
+  font-size: 18px;
+  opacity: 1;
+}
+
+nav.main-nav {
+  flex: 1; /* prend la hauteur restante */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 12px;
+}
+
+div.bouton,
+div.boutons-actif {
+  height: 60px;
+  border-radius: 20px;
 }
 
 div.boutons-actif {
-  height: 70px;
-  width: 350px;
-  padding-top: 10px;
-  text-align: center;
-  background-color: rgb(183, 245, 98);
+  background-color: var(--vert);
+}
+
+a.boutons,
+a.boutons-actif {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
   border-radius: 20px;
+  text-decoration: none;
 }
 
 a.boutons {
-  text-decoration: none;
-  color: #7f849f;
-  width: 100%;
-  height: 100%;
-  display: block;
-  text-align: center;
+  color: var(--gris);
 }
+
 a.boutons:hover {
-  background-color: #202027;
-  color: #f0efe8;
-  border-radius: 20px;
+  background-color: var(--fond-survol);
+  color: var(--texte);
 }
+
 a.boutons-actif {
-  text-decoration: none;
-  color: #0f0f13;
+  color: var(--fond-page);
+  font-weight: 600;
 }
+
 div.solde {
-  background: #16161d;
-  border: 1px solid #16161d;
+  margin-top: auto; /* se colle en bas si la place le permet */
+  padding: 20px 25px;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
   border-radius: 24px;
-  height: 150px;
-  width: 300px;
-  margin-top: 150px;
-  margin-left: 30px;
 }
 
-/* Début du bloc CSS pour le form de la page ajouter */
+div.solde p {
+  margin: 0;
+}
 
+div.solde h2 {
+  color: var(--vert);
+  font-size: 32px;
+  margin: 6px 0 20px 0;
+}
+
+div.budget_haut {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gris);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+div.budget_fond {
+  height: 6px;
+  background: var(--fond-piste);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+div.budget_barre {
+  height: 100%;
+  background: var(--vert);
+  border-radius: 10px;
+}
+
+/* Zone de contenu, à droite de la navbar (commune aux 3 pages) */
+section.contenu-principal {
+  margin-left: var(--largeur-nav);
+  padding: 30px 40px;
+}
+
+/* Début du bloc de la page AJOUTER */
 div.fond-contenu {
-  background-color: rgb(24, 25, 30);
-  border: solid #2a2b32;
+  width: 100%;
+  max-width: 750px;
+  margin: 30px auto 0; /* centré dans la zone de contenu */
+  padding: 10px 0 30px;
+  background-color: var(--fond-nav);
+  border: 1px solid var(--bordure);
   border-radius: 20px;
-  height: 900px;
-  width: 750px;
-  margin-left: 80px;
 }
-h3.type {
-  margin-left: 35px;
-  margin-bottom: 3px;
-  color: #77798b;
-}
-input.DeRe {
-  appearance: none; /* retire l'encoche */
-  padding-left: 22px;
-}
-/* Gère le boutons Dépense et Revenu */
 
+h3.type,
+h3.categorie {
+  margin: 25px 0 8px 30px;
+  color: var(--gris);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* Boutons radio réellement masqués  */
+input.DeRe,
+input.encoche {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+div.choix_type {
+  display: flex;
+  gap: 10px;
+  padding: 0 30px;
+}
+
+input.DeRe:focus-visible + label,
+input.encoche:focus-visible + label {
+  outline: 2px solid var(--vert);
+}
+
+/* Boutons Dépense / Revenu */
 label.depense,
 label.revenu {
-  display: inline-block; /* Permet de donner une hauteur et une largeur */
-  text-align: center;
-  padding-top: 30px;
+  display: flex;
+  align-items: center; /* texte centré verticalement */
+  justify-content: center;
+  flex: 1; /* chaque bouton prend la moitié de la ligne */
   height: 60px;
-  width: 300px;
   border-radius: 20px;
-  background-color: #1f1e28;
-  border: solid #2a2b32;
-  color: #77798b;
+  background-color: var(--fond-champ);
+  border: 1px solid var(--bordure);
+  color: var(--gris);
+  cursor: pointer;
 }
-/* 
-Quand le bouton radio est sélectionné (:checked),
-on cible le label depense etrevenu qui se trouve juste après avec +.
-Cela permet de modifier l'apparence des boutons
-lorsqu'ils sont sélectionné.
 
-Cette partie gère le changement de couleur des boutons dépense et revenu
-*/
-
+/* Quand le radio est coché (:checked), on stylise le label juste après (+) */
 input:checked + label.depense {
-  background-color: #f04444;
-  border: solid #f04444;
-  color: #f0efe8;
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+  color: var(--texte);
 }
 
 input:checked + label.revenu {
-  background-color: #b7f562;
-  border: solid #b7f562;
-  color: #000;
+  background-color: var(--vert);
+  border-color: var(--vert);
+  color: var(--fond-page);
 }
 
-/* Cette parti gère l'aparence des cases description et montant*/
-
-input.case {
-  appearance: none;
-  display: inline-block;
-  height: 60px;
-  width: 300px;
-  border-radius: 20px;
-  background-color: #1f1e28;
-  border: solid #2a2b32;
-  color: #77798b;
-}
-
-input.case:checked {
-  border: solid #b7f562;
-}
-
+/* Description, montant, date */
 section.conteneur-DesMon {
   display: flex;
   gap: 30px;
-  padding-left: 30px;
+  padding: 0 30px;
   margin-top: 20px;
-  color: #77798b;
+  color: var(--gris);
 }
 
 div.case1 {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  row-gap: 10px;
+  gap: 10px;
 }
-input.case::placeholder {
-  padding-left: 10px;
-  font-weight: bold;
-  color: #77798b;
-}
-/* Cette parti gère l'aparence de la case et du texte date*/
 
 div.DATE {
   display: flex;
   flex-direction: column;
-  padding-left: 30px;
+  gap: 10px;
+  padding: 0 30px;
   margin-top: 20px;
-  row-gap: 10px;
-  color: #77798b;
+  color: var(--gris);
+}
+
+input.case,
+input.date {
+  appearance: none;
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  border-radius: 20px;
+  background-color: var(--fond-champ);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
+  font-size: 16px;
+}
+
+input.case::placeholder {
+  font-weight: bold;
+  color: var(--gris);
+}
+
+input.case:focus,
+input.date:focus {
+  outline: none;
+  border-color: var(--vert);
 }
 
 input.date {
-  appearance: none;
-  display: inline-block;
-  height: 60px;
-  width: 640px;
-  border-radius: 20px;
-  background-color: #1f1e28;
-  border: solid #2a2b32;
-  color: #77798b;
+  color-scheme: dark; /* icône du calendrier visible */
 }
 
-input.date:checked {
-  border: solid #b7f562;
-}
-
-/* Cette parti gère l'aparence des carte de la partie Catégorie*/
-
-h3.categorie {
-  margin-left: 35px;
-  margin-bottom: 3px;
-  color: #77798b;
-}
-section.catégorie {
+/* Cartes de catégories */
+section.categorie {
   display: flex;
   flex-wrap: wrap;
-  row-gap: 25px;
-  gap: 10px;
+  justify-content: center;
+  gap: 15px;
+  padding: 0 30px;
 }
 
-input.encoche {
-  appearance: none;
-  padding-left: 22px;
+section.categorie label {
+  width: 125px;
+}
+section.categorie label img {
+  width: 32px;
+  height: 32px;
 }
 label.logement,
 label.alimentation,
@@ -224,13 +365,11 @@ label.autre {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  box-sizing: border-box;
   height: 90px;
-  width: 135px;
   border-radius: 20px;
-  background-color: #1f1e28;
-  border: solid #2a2b32;
-  color: #77798b;
+  background-color: var(--fond-champ);
+  border: 1px solid var(--bordure);
+  color: var(--gris);
   cursor: pointer;
 }
 
@@ -240,72 +379,65 @@ section.catégorie label img {
 }
 
 input.encoche:checked + label.logement {
-  background-color: #292639;
-  color: #a78bfa;
-  border: solid #a78bfa;
+  background-color: var(--c-logement-fond);
+  color: var(--c-logement);
+  border-color: var(--c-logement);
 }
 
 input.encoche:checked + label.alimentation {
-  background-color: #342722;
-  color: #fb923c;
-  border: solid #fb923c;
+  background-color: var(--c-alimentation-fond);
+  color: var(--c-alimentation);
+  border-color: var(--c-alimentation);
 }
 
 input.encoche:checked + label.transport {
-  background-color: #213141;
-  color: #38bdf8;
-  border: solid #38bdf8;
+  background-color: var(--c-transport-fond);
+  color: var(--c-transport);
+  border-color: var(--c-transport);
 }
 
 input.encoche:checked + label.loisir {
-  background-color: #332331;
-  color: #f472b6;
-  border: solid #f472b6;
+  background-color: var(--c-loisir-fond);
+  color: var(--c-loisir);
+  border-color: var(--c-loisir);
 }
 
 input.encoche:checked + label.etudes {
-  background-color: #2b3327;
-  color: #b8f563;
-  border: solid #b8f563;
+  background-color: var(--c-etudes-fond);
+  color: var(--c-etudes);
+  border-color: var(--c-etudes);
 }
 
 input.encoche:checked + label.santé {
-  background-color: #1b2f2e;
-  color: #34d399;
-  border: solid #34d399;
+  background-color: var(--c-sante-fond);
+  color: var(--c-sante);
+  border-color: var(--c-sante);
 }
 
 input.encoche:checked + label.autre {
-  background-color: #272931;
-  color: #94a3b8;
-  border: solid #94a3b8;
+  background-color: var(--c-autre-fond);
+  color: var(--c-autre);
+  border-color: var(--c-autre);
 }
 
-form:invalid {
-  input.bouton-ajout {
-    opacity: 0.3;
-  }
-}
-
-form:valid {
-  input.bouton-ajout {
-    opacity: 1;
-  }
+/* Bouton d'envoi est grisé tant que le formulaire est invalide */
+form:invalid input.bouton-ajout {
+  opacity: 0.3;
 }
 
 input.bouton-ajout {
   appearance: none;
-  display: inline-block; /* Permet de donner une hauteur et une largeur */
-  text-align: center;
-  margin-left: 30px;
-  margin-top: 30px;
+  display: block;
+  width: calc(100% - 60px);
   height: 50px;
-  width: 650px;
+  margin: 30px 30px 0 30px;
   border-radius: 20px;
-  background-color: rgb(183, 245, 98);
-  border: solid rgb(183, 245, 98);
+  background-color: var(--vert);
+  border: 1px solid var(--vert);
+  font-size: 16px;
   font-weight: bold;
-  color: #000;
+  color: var(--fond-page);
+  cursor: pointer;
 }
 
 input.bouton-ajout:active {
@@ -313,16 +445,88 @@ input.bouton-ajout:active {
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
 }
 
-/* Début du CSS de la page transaction */
-section.entete_transaction {
-  margin-left: 390px;
+/* Début du bloc de la page TRANSACTIONS */
+
+section.entete.bouton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+div.bloc_titre h1 {
+  margin: 0 0 6px 0;
+}
+
+div.bloc_titre p {
+  margin: 0;
+}
+
+div.bouton_filtre {
+  display: flex;
+  gap: 10px;
+}
+
+button.btn_filtre {
+  appearance: none;
+  height: 40px;
+  min-width: 100px;
+  padding: 0 20px;
+  border-radius: 15px;
+  background-color: var(--fond-champ);
+  border: 1px solid var(--bordure);
+  color: var(--gris);
+  font-size: 15px;
+  cursor: pointer;
 }
 
 button.btn_filtre.actif {
-  background: #b6f55a;
-  color: #111;
+  background-color: var(--vert);
+  border-color: var(--vert);
+  color: var(--fond-page);
 }
-/* Gere l'apparence des badges de catégorie et de type */
+
+/* La carte porte le fond, la bordure et les coins arrondis */
+div.carte_tableau {
+  background-color: var(--fond-nav);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
+  overflow-x: auto; /* permets le défilement horizontal si la fenêtre est étroite */
+}
+
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 18px 20px;
+  text-align: left; /* aligné avec les td */
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--gris);
+  border-bottom: 1px solid var(--bordure);
+}
+
+td {
+  padding: 20px;
+  vertical-align: middle;
+  color: var(--texte);
+  border-bottom: 1px solid var(--bordure);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background-color: var(--fond-survol);
+}
+
+/* Badges (catégorie : couleurs gérées par le JS) */
 span.badge_categorie,
 span.badge_type {
   display: inline-block;
@@ -332,94 +536,91 @@ span.badge_type {
   font-weight: 600;
 }
 
+span.badge_revenu {
+  background-color: var(--vert-fond);
+  color: var(--vert);
+}
+
+span.badge_depense {
+  background-color: var(--rouge-fond);
+  color: var(--rouge);
+}
+
 span.montant_revenu {
-  color: #b6f55a;
-  font-weight: bold;
+  color: var(--vert);
 }
 
 span.montant_depense {
-  color: #f0efe8;
-  font-weight: bold;
-}
-table.table {
-  appearance: none;
-  border: solid #2a2b32;
-  background-color: rgb(24, 25, 30);
-  width: 1000px;
-  height: 40px;
-  border-radius: 30px;
+  color: var(--texte);
 }
 
-th {
-  border-bottom: solid #2a2b32;
-  margin-left: 30px;
-  color: #77798b;
-}
-td {
-  border-bottom: solid #2a2b32;
-  padding: 20px;
-  color: #f0efe8;
-}
-td:hover {
-  background-color: #202027;
-}
+/* Début du bloc de la page ACCUEIL */
 
-/* Debut page index */
 section.carte {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 30px;
 }
+
 div.revenu-total,
 div.depense-total,
 div.solde-total {
-  background: #16161d;
-  border: 1px solid #2a2a35;
+  min-height: 150px;
+  padding: 25px 30px;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
   border-radius: 24px;
-  height: 150px;
-  width: 300px;
 }
-section.apercu {
-  display: flex;
-  margin-top: 30px;
-  gap: 50px;
+
+div.revenu-total h3,
+div.depense-total h3,
+div.solde-total h3 {
+  margin: 0;
+  color: var(--gris);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
-div.depense_catégorie {
-  border: solid #2a2b32;
-  background-color: #202027;
-  border-radius: 20px;
-  height: 350px;
-  width: 500px;
+
+div.revenu-total h2,
+div.depense-total h2,
+div.solde-total h2 {
+  margin: 10px 0 0 0;
+  font-size: 36px;
 }
-div.transaction_recente {
-  background: #16161d;
-  border: 1px solid #2a2a35;
-  border-radius: 24px;
-  height: 350px;
-  width: 500px;
+
+#revenu-total,
+#solde-total {
+  color: var(--vert);
+}
+
+#depense-total {
+  color: var(--rouge);
 }
 
 section.apercu {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 30px;
   margin-top: 30px;
 }
 
 div.depense_categorie,
 div.transaction_recente {
-  background: #16161d;
-  border: 1px solid #2a2a35;
-  border-radius: 24px;
   padding: 30px;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
 }
 
 div.depense_categorie h3,
 div.transaction_recente h3 {
   margin: 0 0 25px 0;
   font-size: 18px;
-  color: #ffffff;
+  color: var(--texte);
 }
 
+/* Dépenses par catégorie */
 div.ligne_categorie {
   display: flex;
   align-items: center;
@@ -438,32 +639,127 @@ div.haut_categorie {
 }
 
 span.nom_categorie {
-  color: #ffffff;
+  color: var(--texte);
   font-weight: 600;
   font-size: 15px;
 }
 
 span.montant_categorie {
-  color: #8a8a9a;
+  color: var(--gris);
   font-size: 14px;
 }
 
 span.pourcentage_categorie {
   width: 45px;
   text-align: right;
-  color: #8a8a9a;
+  color: var(--gris);
   font-size: 14px;
 }
 
 div.fond_barre {
   height: 6px;
-  background: #24242f;
+  background: var(--fond-piste);
   border-radius: 10px;
   overflow: hidden;
 }
 
 div.barre {
   height: 100%;
-  background: #b6f55a;
+  background: var(--vert);
   border-radius: 10px;
+}
+
+div.entete_carte {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+div.entete_carte h3 {
+  margin: 0;
+}
+
+a.voir_tout {
+  color: var(--vert);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+div.ligne_recente {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+div.ligne_recente:last-child {
+  border-bottom: none;
+}
+
+div.icone_recente {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+div.texte_recent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+span.description_recente {
+  color: var(--texte);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+span.date_recente {
+  color: var(--gris);
+  font-size: 13px;
+}
+
+/* Cette partie gère le responsive pour ecran etroit*/
+@media (max-width: 900px) {
+  div.colone {
+    position: static;
+    width: 100%;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  nav.main-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 15px 12px;
+  }
+
+  div.bouton,
+  div.boutons-actif {
+    flex: 1 1 140px;
+  }
+
+  div.solde {
+    margin-top: 0;
+    flex: 1 1 100%;
+  }
+
+  section.contenu-principal {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  section.conteneur-DesMon {
+    flex-direction: column;
+  }
 }

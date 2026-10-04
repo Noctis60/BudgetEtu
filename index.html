@@ -9,9 +9,15 @@
     <header class="site-header">
       <div class="colone">
         <div class="logo">
-          Logo
-          <p class="Budget">BudgetÉtu</p>
-          <p>Septembre 2026</p>
+          <img
+            class="logo_img"
+            src="../assets/image.svg/logo.svg"
+            alt="Logo BudgetÉtu"
+          />
+          <div class="logo_texte">
+            <p class="Budget">BudgetÉtu</p>
+            <p class="Budget-botom">Septembre 2026</p>
+          </div>
         </div>
         <nav class="main-nav">
           <div class="boutons-actif">
@@ -51,10 +57,16 @@
           <h3>Dépense par catégorie</h3>
         </div>
         <div class="transaction_recente">
-          <h3>Transactions récentes</h3>
+          <div class="entete_carte">
+            <h3>Transactions récentes</h3>
+            <a class="voir_tout" href="pages.html/transaction.html"
+              >Voir tout →</a
+            >
+          </div>
+          <div id="transactions_recentes"></div>
         </div>
       </section>
-      <script src="../js/script.js"></script>
+      <script src="js/script.js"></script>
     </section>
   </body>
 </html>
