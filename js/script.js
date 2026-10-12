@@ -23,6 +23,8 @@ if (formulaire) {
     // Enregistre toutes les transactions
     let transactionsJSON = JSON.stringify(transactions);
     localStorage.setItem("transactions", transactionsJSON);
+    formulaire.reset();
+    alert("Transaction ajoutés!");
   });
 }
 
@@ -269,7 +271,6 @@ if (depense_categorie) {
 
     let haut = document.createElement("div");
     haut.className = "haut_categorie";
-
 
     let nom = document.createElement("span");
     nom.className = "nom_categorie";
